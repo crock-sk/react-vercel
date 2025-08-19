@@ -1,35 +1,46 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState, useMemo } from "react";
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [number, setNumber] = useState(0);
+  const [dark, setDark] = useState(false);
+  const calculation = useMemo(() => slowFunction(number), [number]);
+
+
+
+  const themeStyles = {
+    backgroundColor: dark ? "black" : "grey",
+    color: dark ? "grey" : "black",
+    width: "100vw",
+  };
+  console.log("dark", dark);
+  // const doubleNumber = slowFunction(number);
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div>
+      <input
+        type="number"
+        name="number"
+        id="number"
+        value={number}
+        onChange={(e) => setNumber(e.target.value)}
+      />
+      <button type="button" onClick={() => setDark((prev) => !prev)}>
+        Change theme
+      </button>
+      <div style={themeStyles}>
+        <h1>{calculation}</h1>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    </div>
+  );
 }
 
-export default App
+export default App;
+
+  function slowFunction(number) {
+    console.log("Calling slow function");
+    for (let i = 0; i < 2000000000; i++) {
+      /* empty */
+    }
+    return number * 2;
+  }
